@@ -89,10 +89,6 @@ summary {cursor:pointer}
 .approach {padding-block:68px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:68px;align-items:center}
 .approach h2 {margin-top:16px;font-size:2.625rem;line-height:1.13;letter-spacing:-.04em;text-wrap:balance}
 .approach-intro>p:not(.eyebrow),.pilot-note p {color:var(--muted);line-height:1.65;margin-top:17px}
-.pilot-note {border-top:1px solid var(--line);margin-top:18px;padding-top:14px;font-size:1rem}
-.pilot-note summary {font-weight:600;color:var(--accent)}
-.pilot-note summary:hover {text-decoration:underline}
-.pilot-note p {margin-top:10px}
 .site-footer {padding-block:86px 40px;display:flex;justify-content:space-between;align-items:end;gap:40px}
 .site-footer h2 {font-size:2.625rem;line-height:1.15;letter-spacing:-.04em;margin-top:20px}
 .footer-note {font-size:0.9375rem;text-align:right}

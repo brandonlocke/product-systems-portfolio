@@ -171,7 +171,7 @@
 .dues-line:first-child + .dues-bar i {background:#4e655c}
 .dues-chart p,.estimate-rule {margin-top:20px; padding:14px; font-size:1rem; background:var(--demo-bg); border-radius:6px}
 .dues-chart p strong {font-weight:650; color:#66401f}
-.estimate-demo {align-self:center; min-width:0; --demo-bg:#e2ebe3}
+.estimate-demo {align-self:center; width:100%; min-width:0; --demo-bg:#e2ebe3}
 .estimate-model .demo-options {margin:10px 0; background:var(--demo-bg)}
 .estimate-model .demo-options button:hover:not([aria-pressed="true"]) {background:white}
 .referral-note,.estimate-rule {font-size:.9375rem; line-height:1.5; color:var(--muted)}
@@ -189,4 +189,30 @@
   .estimate-row svg {display:none}
   .demo-options {flex-wrap:wrap}
   .demo-options button {flex:1 1 110px}
+}
+
+/* Sample decisions and alternate paths on the supporting case pages. */
+.shop-search {display:grid;justify-items:center;gap:12px;padding-block:32px 14px;text-align:center}
+.shop-search .demo-shop-art {width:9rem;height:auto}
+.shop-search h4,.decision-demo h4 {color:var(--ink);font-size:1.5rem;line-height:1.15;font-weight:600;letter-spacing:-.025em}
+.shop-search .demo-product-button {margin-top:10px}
+.decision-demo {background:#fff;padding:clamp(16px,5cqi,26px);font-size:1rem;line-height:1.55}
+.decision-demo h4 {margin:5px 0 14px;text-wrap:balance}
+.decision-demo>p {color:var(--muted)}
+.decision-art {display:grid;place-items:center;min-height:90px;margin:0 0 14px;background:var(--demo-bg);border-radius:6px}
+.decision-art svg {width:150px;height:80px}
+.decision-question {font-weight:600;margin-top:20px}
+.decision-demo .demo-options {margin:7px 0 15px;background:var(--demo-bg)}
+.decision-demo .demo-options button {min-width:0;min-height:46px;line-height:1.2;overflow-wrap:anywhere}
+.decision-demo .demo-options button:hover:not([aria-pressed="true"]) {background:white}
+.decision-result {border-inline-start:3px solid var(--demo-accent);padding:11px 14px;background:var(--demo-bg);border-radius:3px}
+.decision-result b {display:block;font-weight:650}
+.decision-result p {font-size:.9375rem;margin-top:4px}
+.visit-dates {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:18px 0;padding:0;list-style:none}
+.visit-dates li {display:grid;gap:2px;text-align:center;font-size:.875rem;padding:10px 2px;background:var(--demo-bg);border-radius:6px}
+.visit-dates li[aria-current] {background:var(--demo-accent);color:white}
+.visit-dates b {font-size:1rem;font-weight:550}
+@container demo (max-width:360px) {
+  .decision-demo .demo-options {display:grid;grid-template-columns:1fr}
+  .decision-demo .demo-options button {min-height:40px}
 }

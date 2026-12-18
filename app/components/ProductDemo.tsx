@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
+import EstimateDemo from "./EstimateDemo";
+import DecisionDemo, { decisions } from "./DecisionDemo";
 import PriceDemo from "./PriceDemo";
 import { CheckArt, FilterArt, ShopArt, VehicleArt } from "./DemoArt";
 
@@ -22,13 +24,13 @@ const scenarios: Record<string, { name: string; steps: DemoStep[] }> = {
     {label:"Compare",caption:"Give the customer relevant shop options to compare."},
     {label:"Choose",caption:"A selected shop carries the service into the next step."},
   ]},
-  "lifecycle-systems": {name:"Customer state",steps:[
+  "lifecycle-systems": {name:"Lifecycle data",steps:[
     {label:"Signal",caption:"A walk-in request records intent to visit."},
     {label:"Interpret",caption:"The request is classified separately from payment or fulfillment."},
     {label:"Route",caption:"Offer visit guidance. Completion still needs verification."},
   ]},
   "feedback-system": {name:"Customer feedback",steps:[
-    {label:"Ask",caption:"A qualified service event starts a contextual feedback request."},
+    {label:"Ask",caption:"A driver receives a survey about a paid visit."},
     {label:"Respond",caption:"A sample response keeps its service and order context."},
     {label:"Follow up",caption:"The response is routed to an owner for follow-up."},
   ]},
@@ -115,7 +117,7 @@ function RecoveryScene({step,go}:{step:number;go:(step:number)=>void}) {
   const [selected,setSelected]=useState(0);
   const choose=(index:number)=>{setSelected(index);go(2);};
   return <DemoChrome><div className="demo-screen recovery-screen" data-step={step}>
-    {step===0 ? <><div className="demo-screen-heading"><span>A RECOMMENDATION TO REVISIT</span><h4>Cabin air filter.</h4></div><div className="demo-part-illustration"><FilterArt/></div><div className="demo-recommendation-copy"><b>Why this matters</b><p>The original recommendation, explained in the context of your previous visit.</p></div><button type="button" className="demo-product-button" onClick={()=>go(1)}>Compare sample shops<span aria-hidden="true">→</span></button></> : step===1 ? <><div className="demo-screen-heading"><span>CABIN AIR FILTER</span><h4>A choice of shops.</h4></div><div className="demo-shop-list">{shops.map((shop,i)=><button type="button" className="demo-shop-choice" key={shop.name} onClick={()=>choose(i)} aria-label={`Choose sample shop ${shop.name}`}><ShopArt variant={i}/><div><b>{shop.name}</b><span>{shop.distance} · Sample estimate</span></div><strong>{shop.price}</strong>{i===0&&<small>BEST VALUE</small>}</button>)}</div><p className="demo-ui-note">Illustrative shops, distances, and prices.</p></> : <div className="demo-shop-selected"><span className="demo-small-label">YOUR SAMPLE SELECTION</span><ShopArt variant={selected}/><h4>{shops[selected].name}</h4><p>Cabin air filter <strong>{shops[selected].price}</strong></p><div className="demo-selection-note"><Icon name="check"/><span>Service and shop carried into the next step.</span></div><div className="demo-offer-note"><span>Offer</span><b>Code entered at checkout</b></div><p className="demo-ui-note">Demonstration only. No booking is created.</p></div>}
+    {step===0 ? <><div className="demo-screen-heading"><span>A RECOMMENDATION TO REVISIT</span><h4>Cabin air filter.</h4></div><div className="demo-part-illustration"><FilterArt/></div><div className="demo-recommendation-copy"><b>Why this matters</b><p>At your last visit, the shop recommended replacing the filter that cleans the air coming into your cabin.</p></div><button type="button" className="demo-product-button" onClick={()=>go(1)}>Compare sample shops<span aria-hidden="true">→</span></button></> : step===1 ? <><div className="demo-screen-heading"><span>CABIN AIR FILTER</span><h4>A choice of shops.</h4></div><div className="demo-shop-list">{shops.map((shop,i)=><button type="button" className="demo-shop-choice" key={shop.name} onClick={()=>choose(i)} aria-label={`Choose sample shop ${shop.name}`}><ShopArt variant={i}/><div><b>{shop.name}</b><span>{shop.distance} · Sample estimate</span></div><strong>{shop.price}</strong>{i===0&&<small>BEST VALUE</small>}</button>)}</div><p className="demo-ui-note">Illustrative shops, distances, and prices.</p></> : <div className="demo-shop-selected"><span className="demo-small-label">YOUR SAMPLE SELECTION</span><ShopArt variant={selected}/><h4>{shops[selected].name}</h4><p>Cabin air filter <strong>{shops[selected].price}</strong></p><div className="demo-selection-note"><Icon name="check"/><span>Service and shop carried into the next step.</span></div><div className="demo-offer-note"><span>Offer</span><b>Code entered at checkout</b></div><p className="demo-ui-note">Demonstration only. No booking is created.</p></div>}
   </div></DemoChrome>;
 }
 
@@ -127,10 +129,11 @@ function FeedbackScene({step,go}:{step:number;go:(step:number)=>void}) {
   const [score,setScore]=useState(3);
   const bucket=score<=6?"Detractor":score<=8?"Passive":"Promoter";
   const owner=score<=8?"Customer experience":"Advocacy review";
-  return <DemoChrome><div className="demo-screen feedback-screen" data-step={step}>{step<2?<><div className="demo-screen-heading"><span>AFTER A QUALIFIED SERVICE EVENT</span><h4>How was the experience?</h4></div><div className="demo-survey-art" aria-hidden="true"><svg viewBox="0 0 160 100"><path d="M27 24h106v51H87l-22 15V75H27Z" fill="#ded9e7"/><path d="M40 36h80M40 48h62" stroke="#a393ba" strokeWidth="5" strokeLinecap="round"/><circle cx="118" cy="69" r="21" fill="#6d587f"/><path d="m109 69 6 6 12-13" stroke="white" strokeWidth="3" fill="none" strokeLinecap="round"/></svg></div><p className="demo-survey-question">How likely are you to recommend CarAdvise?</p><div className="demo-nps-scale" role="group" aria-label="Sample recommendation score">{Array.from({length:11},(_,i)=><button type="button" className={step===1&&i===score?"score-selected":""} onClick={()=>{setScore(i);go(1);}} key={i} aria-label={`Submit sample score ${i}`}>{i}</button>)}</div><div className="demo-nps-labels"><span>Not likely</span><span>Very likely</span></div><div className={`demo-response-record ${step===1?"response-visible":""}`} aria-hidden={step!==1}><span className="demo-small-label">SAMPLE RESPONSE</span><b>Score: {score} · {bucket}</b><p>Customer and service context retained.</p></div><button type="button" className="demo-product-button" onClick={()=>go(step===0?1:2)}>{step===0?"Submit sample response":"Route for follow-up"}<span aria-hidden="true">→</span></button></>:<div className="demo-followup"><span className="demo-small-label">RESPONSE FOLLOW-UP</span><div className="demo-ticket-icon" aria-hidden="true">↗</div><h4>A response with an owner.</h4><div className="demo-ticket"><div><b>Post-service feedback</b><span>Open</span></div><p>Sample {bucket.toLowerCase()} response</p><div className="demo-ticket-context"><span>Score <b className="mono">{score} / 10</b></span><span>Context <b>Service + order</b></span></div><div className="demo-ticket-owner"><i>{score<=8?"CX":"AR"}</i><span>Assigned to<br/><b>{owner}</b></span><Icon name="check"/></div></div><p className="demo-ui-note">Demonstration only. No survey or ticket is sent.</p></div>}</div></DemoChrome>;
+  return <DemoChrome><div className="demo-screen feedback-screen" data-step={step}>{step<2?<><div className="demo-screen-heading"><span>AFTER A PAID VISIT</span><h4>How was the experience?</h4></div><div className="demo-survey-art" aria-hidden="true"><svg viewBox="0 0 160 100"><path d="M27 24h106v51H87l-22 15V75H27Z" fill="#ded9e7"/><path d="M40 36h80M40 48h62" stroke="#a393ba" strokeWidth="5" strokeLinecap="round"/><circle cx="118" cy="69" r="21" fill="#6d587f"/><path d="m109 69 6 6 12-13" stroke="white" strokeWidth="3" fill="none" strokeLinecap="round"/></svg></div><p className="demo-survey-question">How likely are you to recommend CarAdvise?</p><div className="demo-nps-scale" role="group" aria-label="Sample recommendation score">{Array.from({length:11},(_,i)=><button type="button" className={step===1&&i===score?"score-selected":""} onClick={()=>{setScore(i);go(1);}} key={i} aria-label={`Submit sample score ${i}`}>{i}</button>)}</div><div className="demo-nps-labels"><span>Not likely</span><span>Very likely</span></div><div className={`demo-response-record ${step===1?"response-visible":""}`} aria-hidden={step!==1}><span className="demo-small-label">SAMPLE RESPONSE</span><b>Score: {score} · {bucket}</b><p>Customer and service context retained.</p></div><button type="button" className="demo-product-button" onClick={()=>go(step===0?1:2)}>{step===0?"Submit sample response":"Route for follow-up"}<span aria-hidden="true">→</span></button></>:<div className="demo-followup"><span className="demo-small-label">RESPONSE FOLLOW-UP</span><div className="demo-ticket-icon" aria-hidden="true">↗</div><h4>A response with an owner.</h4><div className="demo-ticket"><div><b>Post-service feedback</b><span>Open</span></div><p>Sample {bucket.toLowerCase()} response</p><div className="demo-ticket-context"><span>Score <b className="mono">{score} / 10</b></span><span>Context <b>Service + order</b></span></div><div className="demo-ticket-owner"><i>{score<=8?"CX":"AR"}</i><span>Assigned to<br/><b>{owner}</b></span><Icon name="check"/></div></div><p className="demo-ui-note">Demonstration only. No survey or ticket is sent.</p></div>}</div></DemoChrome>;
 }
 
 export default function ProductDemo({slug,compact=false}:{slug:string;compact?:boolean}) {
+  if (slug === "partner-referral") return <EstimateDemo full />;
   if (slug === "membership") return <PriceDemo compact={compact} />;
   return <GuidedDemo key={slug} slug={slug} compact={compact} />;
 }
@@ -144,6 +147,13 @@ const timeCaptions = [
 
 function GuidedDemo({slug, compact}: {slug:string; compact:boolean}) {
   const scenario=scenarios[slug];
+  const [showDecision, setShowDecision] = useState(Boolean(decisions[slug]));
+  const viewLabels: Record<string, [string, string]> = {
+    "declined-services": ["Check the queue", "Try the reminder"],
+    "feedback-system": ["Survey timing", "Route a response"],
+    "lifecycle-systems": ["Compare events", "Trace a request"],
+  };
+  const labels = viewLabels[slug];
   const [lostTime, setLostTime] = useState(false);
   const [canceled, setCanceled] = useState(false);
   const [step,setStep]=useState(0);
@@ -185,10 +195,21 @@ function GuidedDemo({slug, compact}: {slug:string; compact:boolean}) {
   const play=()=>{activate();if(reducedMotion){go(step===last?0:step+1);return;}if(playing){setPlaying(false);return;}if(step===last){setCanceled(false);setStep(0);}setPlaying(true);};
   return <figure ref={root} className={`product-demo demo-${slug}${compact?" demo-compact":""}`} aria-label={`${scenario.name}. Interactive product demonstration.`} data-playing={playing}>
     <figcaption><span>INTERACTIVE RECONSTRUCTION</span><strong>{scenario.name}</strong></figcaption>
+    {labels && <div className="demo-options" role="group" aria-label="Demo view">
+      {labels.map((label,index) => <button key={label} type="button"
+        aria-pressed={showDecision === (index === 0)}
+        onClick={() => { if (showDecision !== (index === 0)) {go(0);setShowDecision(index === 0);} }}
+      >{label}</button>)}
+    </div>}
+    {showDecision ? <>
+      <DecisionDemo slug={slug} />
+      <p className="demo-step-caption">Illustrative decision rules. Choose an option to see how the next action changes.</p>
+    </> : <>
     <div className="demo-stage">
       {slug==="rewards"?<RewardsScene step={step} go={go} canceled={canceled} cancel={()=>{go(2);setCanceled(true);}}/>:slug==="booking-journey"?<BookingScene step={step} go={go} lostTime={lostTime} changeIssue={value=>{setLostTime(value);go(0);}}/>:slug==="declined-services"?<RecoveryScene step={step} go={go}/>:slug==="lifecycle-systems"?<LifecycleScene step={step} go={go}/>:<FeedbackScene step={step} go={go}/>}
     </div>
     <div className="demo-toolbar"><button type="button" className="demo-play" onClick={play} aria-label={`${reducedMotion?"Advance":playing?"Pause":step===last?"Replay":"Play"} ${scenario.name} demo`}><Icon name={reducedMotion?"next":playing?"pause":step===last?"reset":"play"}/>{reducedMotion?"Next":playing?"Pause":step===last?"Replay":"Play"}</button><div className="demo-progress" aria-hidden="true">{scenario.steps.map((s,i)=><i key={s.label} className={i<=step?"progress-done":""}/>)}</div><span className="demo-position">{step+1}/{scenario.steps.length}</span><button type="button" className="demo-icon-button" onClick={()=>go(0)} aria-label={`Restart ${scenario.name} demo`} disabled={step===0&&!playing}><Icon name="reset"/></button><button type="button" className="demo-icon-button" onClick={()=>go(step+1)} aria-label={`Next step in ${scenario.name} demo`} disabled={step===last}><Icon name="next"/></button></div>
     <p className="demo-step-caption" aria-live="polite" aria-atomic="true">{caption}</p>
+    </>}
   </figure>;
 }

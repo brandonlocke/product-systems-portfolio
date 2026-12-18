@@ -1,11 +1,11 @@
 import Link from "next/link";
-import { featuredCases, additionalCase, supportingCases, type CaseStudy } from "../work/cases";
+import { featuredCases, additionalCases, supportingCases, type CaseStudy } from "../work/cases";
 import PageOutline, { type OutlineItem } from "./PageOutline";
 
 const homeOutline: readonly OutlineItem[] = [
   { id: "overview", label: "Introduction" },
   { id: "work", label: "Work overview" },
-  { id: "approach", label: "Partner prototype" },
+  { id: "approach", label: "Price comparison" },
   { id: "contact", label: "Contact" },
 ];
 
@@ -54,10 +54,10 @@ export default function PortfolioNavigation({ home = false, activeCase }: { home
         <nav className="sidebar-navigation" aria-label="Portfolio navigation">
           <div>
             <h2 className="sidebar-label mono">Case studies</h2>
-            <CaseLinks items={[...featuredCases, additionalCase]} start={1} activeCase={activeCase} />
+            <CaseLinks items={[...featuredCases, ...additionalCases]} start={1} activeCase={activeCase} />
             <details className="sidebar-more" open={supportingCaseActive || undefined}>
               <summary>More work</summary>
-              <CaseLinks items={supportingCases} start={featuredCases.length + 2} activeCase={activeCase} />
+              <CaseLinks items={supportingCases} start={featuredCases.length + additionalCases.length + 1} activeCase={activeCase} />
             </details>
           </div>
           {outline && (

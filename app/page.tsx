@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { additionalCase, featuredCases, supportingCases, type CaseStudy } from "./work/cases";
+import { additionalCases, featuredCases, supportingCases, type CaseStudy } from "./work/cases";
 import ProductDemo from "./components/ProductDemo";
 import PortfolioNavigation from "./components/PortfolioNavigation";
 import EstimateDemo from "./components/EstimateDemo";
@@ -66,16 +66,10 @@ export default function Home() {
             ))}
           </div>
           <div className="supporting-work">
-            <WorkLink item={additionalCase} />
-            <a href="#approach">
-              <span className="eyebrow">Partner referral</span>
-              <h3>What gets lost between a shop listing and sign-up? <span aria-hidden="true">↓</span></h3>
-              <p>I prototyped what a driver sees when a partner link preserves their shop choice and when it sends them back to a local search.</p>
-              <span className="status status-evolving">Prototype</span>
-            </a>
+            {additionalCases.map(item => <WorkLink item={item} key={item.slug} />)}
           </div>
           <details className="more-work">
-            <summary>More work <span>Lifecycle infrastructure &amp; customer feedback</span></summary>
+            <summary>More work <span>Customer feedback &amp; lifecycle data</span></summary>
             <div className="supporting-work">
               {supportingCases.map(item => <WorkLink item={item} key={item.slug} />)}
             </div>
@@ -87,12 +81,9 @@ export default function Home() {
               <p className="eyebrow">Partner prototype</p>
               <h2 id="approach-title">Is it cheaper, or is something missing?</h2>
               <p>Imagine picking a shop on a partner’s map. You want to know what you’ll pay before you create an account.</p>
-              <p>I built an AI-assisted prototype spanning both sites. Once the driver could compare prices, another problem surfaced. A shop that only quoted the oil change could look cheaper than one that priced both services.</p>
+              <p>Try adding a brake check. The lower number still covers only the oil change.</p>
               <p>I ranked complete estimates first and named the missing service on each partial quote.</p>
-              <details className="pilot-note">
-                <summary>Why I proposed a smaller pilot</summary>
-                <p>I recommended keeping the existing sign-up flow for the first test. Few clicks would send us back to the offer or its placement. If drivers reached the form and left, we’d investigate sign-up before investing in guest checkout.</p>
-              </details>
+              <Link className="read-case" href="/work/partner-referral">Read the partner referral case <span aria-hidden="true">→</span></Link>
             </div>
             <EstimateDemo />
           </div>

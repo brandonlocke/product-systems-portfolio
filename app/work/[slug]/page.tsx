@@ -31,9 +31,9 @@ export default async function CasePage({ params }: { params: Promise<{ slug: str
           <h1>{item.shortTitle}</h1>
           <p className="case-deck">{item.title}</p>
           <div className="case-feature">
-            <div className="case-contribution"><p className="eyebrow">My contribution</p><p>{item.contribution}</p><dl><div><dt>Alongside</dt><dd>{item.collaborators}</dd></div><div><dt>{slug === "booking-journey" ? "Platforms" : slug === "membership" ? "Launched" : "Status"}</dt><dd>{item.period}</dd></div></dl></div>
+            <div className="case-contribution"><p className="eyebrow">My contribution</p><p>{item.contribution}</p><dl><div><dt>Alongside</dt><dd>{item.collaborators}</dd></div><div><dt>{slug === "booking-journey" ? "Platforms" : slug === "membership" ? "Launched" : slug === "partner-referral" ? "Status" : "Period"}</dt><dd>{item.period}</dd></div></dl></div>
             <div className="case-visual"><ProductDemo slug={item.slug}/><p className="visual-caption">Portfolio reconstruction with illustrative data.</p></div>
-            <aside className="result-summary" aria-labelledby="result-title"><p className="eyebrow" id="result-title">What happened</p><p>{item.result}</p><div className="evidence-boundary"><span className="boundary-label">Evidence note</span><p>{item.evidenceLimit}</p></div></aside>
+            <aside className="result-summary" aria-labelledby="result-title"><p className="eyebrow" id="result-title">{slug === "partner-referral" ? "My recommendation" : "What happened"}</p><p>{item.result}</p><div className="evidence-boundary"><span className="boundary-label">Evidence note</span><p>{item.evidenceLimit}</p></div></aside>
           </div>
         </header>
         <div className="case-content wrap">
