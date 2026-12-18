@@ -1,6 +1,6 @@
 export const socialPreviewImage = {
-  url: "/social-preview-20261105.png",
+  url: "/social-preview-20261218.png",
   width: 1200,
   height: 630,
-  alt: "Brandon Locke. Hi, I'm Brandon. I make the complex clear. Growth, lifecycle, and customer experiences.",
+  alt: "Brandon Locke. Consumer Product Manager at CarAdvise. Growth, experimentation and retention.",
 };

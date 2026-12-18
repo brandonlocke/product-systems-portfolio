@@ -1,6 +1,6 @@
 # Brandon Locke — Product Portfolio
 
-Portfolio for Brandon Locke, a lifecycle and growth product leader. The site is built with React, Vinext, and Cloudflare Workers.
+Portfolio for Brandon Locke, a consumer product manager at CarAdvise. The site is built with React, Vinext, and Cloudflare Workers.
 
 ## Local development
 
@@ -23,9 +23,9 @@ The custom domain is `brandonlocke.co`.
 
 ## Content and design
 
-The homepage features Rewards, Declined Services, and booking recovery. Each has an interactive, illustrated product reconstruction, also visible near the start of its case study. Lifecycle infrastructure and customer feedback remain available as supporting case studies with their own demos. Case content lives in `app/work/cases.ts`; demo behavior lives in `app/components/ProductDemo.tsx`, SVG artwork in `app/components/DemoArt.tsx`, and demo styles in `app/product-demo.css`.
+The homepage features booking recovery, membership pricing and Rewards. Each case includes an interactive reconstruction or a calculator. Declined Services and a partner prototype are linked directly below the featured cases. Lifecycle infrastructure and customer feedback remain available as supporting case studies with their own demos. Case content lives in `app/work/cases.ts`; demo behavior lives in `app/components/ProductDemo.tsx`, SVG artwork in `app/components/DemoArt.tsx`, and demo styles in `app/product-demo.css`.
 
-The demonstrations use explicitly illustrative data and local state. Visitors can apply sample points, select a sample shop, retry confirmation, interpret an event, or route a sample feedback response. Playback is opt-in, pauses offscreen, and respects reduced-motion preferences. Source Sans 3 and Martian Mono are self-hosted through Fontsource, with their licenses in `public/`.
+The demonstrations use explicitly illustrative data and local state. Visitors can retry a confirmation, change a booking time, explore an illustrative membership discount, pay or cancel a sample order, compare shop estimates, interpret an event or route a sample response. The pricing calculator lives in `app/components/PriceDemo.tsx` and the referral example in `app/components/EstimateDemo.tsx`. Playback is opt-in, pauses offscreen, and respects reduced-motion preferences. Source Sans 3 and Martian Mono are self-hosted through Fontsource, with their licenses in `public/`.
 
 See [DESIGN.md](DESIGN.md) for the attention and clarity principles that guide content, hierarchy, accessibility, and evidence claims.
 

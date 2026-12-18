@@ -42,15 +42,14 @@ def line(y):
 
 
 text(72, 47, 'Brandon Locke.', 26, weight=650)
-text(813, 55, 'PRODUCT MANAGEMENT', 16, MUTED, 500, file=MONO_FONT, wdth=87.5)
+text(897, 55, 'SELECTED WORK', 16, MUTED, 500, file=MONO_FONT, wdth=87.5)
 line(105)
-text(72, 157, "Hi, I'm Brandon.", 72)
-text(72, 247, 'I make the', 78, GREEN)
-text(72, 340, 'complex clear.', 78, GREEN)
-text(75, 462, 'Growth, lifecycle, and customer experiences.', 25, MUTED, 450)
+text(72, 161, 'Consumer Product Manager', 74)
+text(72, 260, 'at CarAdvise.', 74, GREEN)
+text(75, 418, 'Growth, experimentation and retention', 36, MUTED, 450)
 line(542)
 text(75, 574, 'brandonlocke.co', 21, GREEN, 600)
 
 image = image.resize((1200, 630), Image.Resampling.LANCZOS)
-for filename in ['social-preview-20261105.png', 'social-preview.png']:
+for filename in ['social-preview-20261218.png', 'social-preview.png']:
     image.save(ROOT / 'public' / filename, optimize=True)

@@ -6,14 +6,17 @@ import "./globals.css";
 import "./navigation.css";
 import "./product-demo.css";
 
+const title = "Brandon Locke | Consumer Product Manager";
+const description = "Growth, experimentation and retention at CarAdvise. Try a booking recovery, explore a membership pricing test and see how drivers use rewards.";
+
 export const metadata: Metadata = {
   metadataBase: new URL("https://brandonlocke.co"),
-  title: "Brandon Locke | Growth & Lifecycle Product Manager",
-  description: "Consumer product management across growth, lifecycle, and marketplace experiences. Selected work in Rewards, service recovery, and booking.",
+  title,
+  description,
   alternates: { canonical: "/" },
   openGraph: {
-    title: "Brandon Locke | Growth & Lifecycle Product Manager",
-    description: "Making complex consumer experiences feel simple. Explore the decisions, contributions, and evidence behind selected product work.",
+    title,
+    description,
     url: "https://brandonlocke.co",
     siteName: "Brandon Locke",
     type: "website",
@@ -21,8 +24,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Brandon Locke | Growth & Lifecycle Product Manager",
-    description: "Making complex consumer experiences feel simple. Explore selected work in Rewards, service recovery, and booking.",
+    title,
+    description,
     images: [socialPreviewImage.url],
   },
   icons: { icon: "/favicon.svg", shortcut: "/favicon.svg" },

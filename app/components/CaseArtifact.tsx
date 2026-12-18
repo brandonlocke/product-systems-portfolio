@@ -6,7 +6,24 @@ export default function CaseArtifact({ slug }: { slug: string }) {
     <figure className="case-artifact"><figcaption>Recovery pilot · Decision and launch model</figcaption><ol className="model-steps"><li><b>Recognize the unresolved service.</b><span>Preserve the original recommendation and visit context.</span></li><li><b>Confirm there is a useful next action.</b><span>Check the service, audience, and availability of priced shop options.</span></li><li><b>Recheck eligibility before sending.</b><span>Remove customers whose current state no longer supports the message.</span></li><li><b>Send under manual control.</b><span>169 recipients processed after 11 queued sends were canceled.</span></li></ol><p className="model-note">Next measurement: original service → subsequent booking → paid order. That attribution is still to be validated.</p></figure>
   );
   if (slug === "booking-journey") return (
-    <figure className="case-artifact"><figcaption>Booking · Customer progress and recovery</figcaption><ol className="booking-stages">{["Vehicle", "Service", "Shop", "Time", "Payment", "Confirm"].map((stage, i) => <li key={stage}><span>0{i + 1}</span>{stage}</li>)}</ol><div className="model-rule"><b>If confirmation fails</b><p>Return to the affected step. Preserve every valid choice. Retry confirmation without repeating completed payment setup.</p></div><p className="model-note">Simplified behavior model. Partner, market, and error-specific rules sit within the individual stages.</p></figure>
+    <figure className="case-artifact">
+      <figcaption>Recovery after payment setup</figcaption>
+      <ol className="model-steps">
+        <li><b>The time is gone.</b><span>Keep the car, service, shop and payment method. Ask for a new time and show the updated appointment before confirming.</span></li>
+        <li><b>Confirmation failed for an unknown reason.</b><span>Keep all valid selections. Explain what failed and let the driver retry from review.</span></li>
+        <li><b>The payment method needs attention.</b><span>Only ask for a payment change if the error points to the card itself. Preserve the other valid choices.</span></li>
+      </ol>
+    </figure>
+  );
+  if (slug === "membership") return (
+    <figure className="case-artifact">
+      <figcaption>Following the same buyers from sign-up through renewal</figcaption>
+      <ol className="model-steps">
+        <li><b>Identify the buyers.</b><span>Start with U.S. web customers who joined soon after seeing either prompt. Keep the two groups separate.</span></li>
+        <li><b>Use the same people in both reports.</b><span>Match those buyers to their membership records and check paid status as of the same December date. Exclude unrelated sign-ups.</span></li>
+        <li><b>Compare counts and shares.</b><span>The pop-up group still had slightly more paying members. The checkout group had a higher share still paying. Neither measure isolates the effect of placement.</span></li>
+      </ol>
+    </figure>
   );
   if (slug === "lifecycle-systems") return (
     <figure className="case-artifact"><figcaption>Lifecycle · Distinguishing signals from customer state</figcaption><table className="artifact-table"><caption>What an observed signal can establish</caption><thead><tr><th scope="col">Signal</th><th scope="col">Meaning</th><th scope="col">Decision</th></tr></thead><tbody><tr><th scope="row">Walk-in request</th><td>Intent to visit</td><td>Support the visit; verify completion separately.</td></tr><tr><th scope="row">Paid order</th><td>Payment recorded</td><td>Validate downstream fulfillment and attribution rules.</td></tr><tr><th scope="row">Declined service</th><td>Unresolved recommendation</td><td>Check current eligibility before recovery.</td></tr></tbody></table><p className="model-note">This model documents the distinctions journeys need. It does not imply every downstream integration is complete.</p></figure>

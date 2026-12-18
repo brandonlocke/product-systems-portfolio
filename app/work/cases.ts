@@ -17,6 +17,7 @@ export type CaseStudy = {
   collaborators: string;
   challengeHeading: string;
   challenge: string[];
+  decisionHeading?: string;
   decisions: { title: string; constraint: string; choice: string }[];
   outcome: string;
   outcomeDetail: string;
@@ -25,17 +26,81 @@ export type CaseStudy = {
 
 export const cases: CaseStudy[] = [
   {
+    slug: "booking-journey",
+    navTitle: "Booking recovery",
+    shortTitle: "The card was saved. The booking failed.",
+    title: "If the 10 a.m. appointment disappears, why should a driver have to enter a card number again?",
+    category: "Booking recovery",
+    status: "Shipped",
+    statusTone: "live",
+    period: "Web and mobile",
+    deck: "I worked with engineering to separate payment setup from appointment confirmation. Drivers can retry a booking without entering their card details again.",
+    proofValue: "Web + mobile",
+    proofLabel: "New and returning drivers",
+    proofContext: "U.S. and Canada",
+    result: "Drivers can retry confirmation with their saved payment method. Returning drivers can also skip steps when we already have the information we need.",
+    evidenceLimit: "We shipped the recovery paths. Their effect on completed bookings still needs a comparison with the previous flow.",
+    contribution: "I mapped which choices were still valid after each error, wrote the recovery rules and tested the flow for new and returning drivers across the U.S. and Canada.",
+    collaborators: "Design, engineering and operations",
+    challengeHeading: "Is it safe to try again?",
+    challenge: [
+      "A driver could choose a car, shop, service and time, then add a card and hit an error at the very end. A generic message left two questions unanswered. Did the card save? Did the appointment go through?",
+      "Asking the driver to start over meant repeating work and potentially adding the same payment method twice. I needed a way to tell them exactly what had succeeded and what they still needed to do.",
+    ],
+    decisionHeading: "What should a driver have to do twice?",
+    decisions: [
+      { title: "Give the card and the appointment separate steps.", constraint: "One final button made the two actions look inseparable.", choice: "I defined a step to save or select a payment method before final review. The next action submits the appointment request, so retrying it leaves the saved card alone." },
+      { title: "Only send someone back when we know what broke.", constraint: "An unavailable time and a general confirmation error need different responses.", choice: "I mapped a lost time slot back to scheduling. For an error we couldn’t identify, I specified a return to review with the valid details intact. Both paths are illustrated in the demo." },
+      { title: "Apply the same rule to a return visit.", constraint: "Some drivers have one car on file. Others have several, or still need to provide contact details.", choice: "I defined when we could use saved details, when we needed a choice and when we had to ask for missing information." },
+    ],
+    outcome: "A retry can pick up where the booking stopped.",
+    outcomeDetail: "The payment and confirmation changes shipped alongside the returning-driver flow. I’d follow failed attempts through the end of the session and check both completed bookings and duplicate payment-method entries. An easier retry should improve the first without increasing the second.",
+    detailLabel: "See what stays and what changes after an error",
+  },
+  {
+    slug: "membership",
+    navTitle: "Membership",
+    shortTitle: "When is a discount worth offering?",
+    title: "For gig drivers, a day in the shop can mean a day without pay. Would they buy a membership to help with the cost of keeping their car on the road?",
+    category: "Membership pricing",
+    status: "Test launched",
+    statusTone: "pilot",
+    period: "December 2026",
+    deck: "Before testing two prices for a gig driver membership, I calculated how much extra demand the discount would need to generate to cover the difference in dues.",
+    proofValue: "50/50",
+    proofLabel: "Invitation split",
+    proofContext: "Regular price and introductory offer",
+    result: "We sent the invitations. I set criteria for a small paid pilot based on how often drivers reserved a spot and whether new buyers showed interest at full price.",
+    evidenceLimit: "A reservation shows interest. Paid enrollment would tell us who follows through. The calculator uses sample figures.",
+    contribution: "I designed the pricing test and chose confirmed reservations per delivered invitation as the measure. I separated interest in upgrades from demand among drivers considering their first paid membership.",
+    collaborators: "CarAdvise leadership",
+    challengeHeading: "A longer list could still mean less revenue.",
+    challenge: [
+      "An introductory price could fill the pilot faster. It could also attract people who would only join at a discount, or lower the dues we collected from drivers who would have joined anyway.",
+      "Before committing to a paid rollout, I wanted to know whether the regular price attracted new buyers and what the discount would have to earn back.",
+    ],
+    decisionHeading: "How I set the terms of the test",
+    decisions: [
+      { title: "Decide what counts before sending.", constraint: "A click might mean someone is curious about the offer. A confirmed reservation means they asked for a spot at the price they saw.", choice: "I split invitations evenly between the two prices. I included everyone who received an invitation in each group’s total, even if they never clicked." },
+      { title: "Separate upgrades from new demand.", constraint: "A driver already paying for membership faces a different decision from someone considering a first subscription.", choice: "I’d look for full-price reservations from nonmembers before opening a paid pilot to new buyers. If interest came mainly from existing members, I’d investigate an upgrade first." },
+      { title: "Calculate how much volume would make up the difference.", constraint: "A small increase in reservations could still leave a gap in dues.", choice: "I worked out the extra reservations needed if the same share in each group went on to pay for the same length of time. The paid pilot would test those assumptions." },
+    ],
+    outcome: "More people joined after the pop-up. Who stayed?",
+    outcomeDetail: "In a separate analysis of our existing membership, one report counted people who joined shortly after seeing an offer. Another tracked retention across every channel. I worked with an analyst to follow the same U.S. web buyers from sign-up into our membership records.",
+    detailLabel: "How we compared the two groups",
+  },
+  {
     slug: "rewards",
     navTitle: "Rewards",
-    shortTitle: "Give customers a reason to return.",
-    title: "Launching CarAdvise Rewards across the customer and operational experience",
+    shortTitle: "If I cancel, do I get my points back?",
+    title: "A driver books an oil change for next week using points. How do we keep those points from being spent twice and still give them back if the visit falls through?",
     category: "Retention & loyalty",
     status: "Launched",
     statusTone: "live",
     period: "Launched May 2026",
-    deck: "Turning a points-based retention idea into a product customers could understand and teams could support.",
-    proofValue: "71,424",
-    proofLabel: "customers supported",
+    deck: "I helped replace mileage rewards with points. I defined when to reserve points, when to spend them and when to return them to the driver.",
+    proofValue: "$37,520",
+    proofLabel: "in service credit redeemed",
     proofContext: "First 12 weeks after launch",
     result: "Rewards launched across product, checkout, admin, and lifecycle communications. In its first 12 weeks, customers redeemed $37,520 in value.",
     evidenceLimit: "These figures describe observed program activity. They do not establish an increase in retention caused by Rewards.",
@@ -58,17 +123,17 @@ export const cases: CaseStudy[] = [
   {
     slug: "declined-services",
     navTitle: "Declined Services",
-    shortTitle: "Reopen a service decision with context.",
+    shortTitle: "Why we paused a repair reminder.",
     title: "Building and launching a controlled declined-service recovery pilot",
     category: "Lifecycle recovery",
-    status: "Manual pilot",
+    status: "October 2026 pilot",
     statusTone: "pilot",
     period: "October 2026 pilot",
-    deck: "Helping customers revisit recommended maintenance with a clear explanation, relevant shop options, and a controlled incentive.",
+    deck: "A discount could apply to unrelated orders. We paused the launch, changed how drivers claimed the offer and rechecked the queue before sending.",
     proofValue: "169",
     proofLabel: "recipients processed",
     proofContext: "First manual send · October 26, 2026",
-    result: "The first manual send processed 169 recipients after an eligibility review removed 11 queued sends. The flow remained under manual control.",
+    result: "The first manual send processed 169 recipients after an eligibility review removed 11 queued sends. We kept that first send under manual control.",
     evidenceLimit: "Processed recipients are not a delivery or conversion metric. Recovered bookings and revenue have not yet been validated.",
     contribution: "I defined the recovery experience and audience rules, worked through event and promotion constraints with engineering, and managed the cohort review and launch readiness.",
     collaborators: "Engineering, operations, and lifecycle",
@@ -85,37 +150,6 @@ export const cases: CaseStudy[] = [
     outcome: "A controlled launch with an honest measurement boundary.",
     outcomeDetail: "The October 26 send moved the program from preparation into a live pilot. The next measurement step is to connect the original declined service to a subsequent booking and paid order, then assess incentive use and recovered revenue. The launch demonstrates execution and control; commercial impact remains open.",
     detailLabel: "Explore the recovery decision model",
-  },
-  {
-    slug: "booking-journey",
-    navTitle: "Booking recovery",
-    shortTitle: "Keep a failed booking from becoming a lost customer.",
-    title: "Rebuilding the booking journey around returning users and recoverable failure",
-    category: "Consumer experience",
-    status: "Released",
-    statusTone: "live",
-    period: "Released · Web and mobile",
-    deck: "Preserving progress through late-stage failure and recognizing the information returning customers had already provided.",
-    proofValue: "Retry",
-    proofLabel: "without restarting",
-    proofContext: "Booking recovery released",
-    result: "Payment handling and final confirmation were separated, recovery paths preserved valid progress, and returning-user behavior reached production.",
-    evidenceLimit: "Delivery is established. A conversion lift has not been validated against a defined baseline.",
-    contribution: "I defined customer and system behavior across first-time, returning-user, and failure states, translated it into requirements, and coordinated UAT and release follow-through.",
-    collaborators: "Design, engineering, and operations",
-    challengeHeading: "The final step could send customers back to the beginning.",
-    challenge: [
-      "Booking combined vehicle entry, service selection, shop choice, scheduling, payment, and confirmation. A late failure could leave customers repeating work or uncertain whether a payment-related action had succeeded.",
-      "Returning users also faced requests for information the platform already knew. The journey needed to recognize both saved information and valid progress within the current session.",
-    ],
-    decisions: [
-      { title: "Separate payment from booking confirmation.", constraint: "A failed confirmation should not make an otherwise successful payment-method action ambiguous.", choice: "I defined those as separate operations so a confirmation retry could happen without repeating completed payment setup." },
-      { title: "Recover at the affected step.", constraint: "A generic restart discarded valid vehicle, service, shop, and scheduling choices.", choice: "I specified error-specific recovery and a general fallback, preserving the customer context that remained valid." },
-      { title: "Ask returning customers only for what is missing.", constraint: "First-time and repeat visits had different information needs, with additional partner and market rules.", choice: "I defined saved-data and conditional-step behavior, then worked through US, Canada, walk-in, and responsive states in UAT." },
-    ],
-    outcome: "Recovery became part of the designed experience.",
-    outcomeDetail: "The error-recovery story, repeat-booking flow, and first-time-user modifications reached Released status. Related work covered dashboard entry, vehicle switching, service search, and responsive behavior. The shipped behavior is the result established here; its effect on booking completion still needs a validated comparison.",
-    detailLabel: "Explore the booking recovery model",
   },
   {
     slug: "lifecycle-systems",
@@ -183,4 +217,5 @@ export const cases: CaseStudy[] = [
 
 export const findCase = (slug: string) => cases.find(item => item.slug === slug);
 export const featuredCases = cases.slice(0, 3);
-export const supportingCases = cases.slice(3);
+export const additionalCase = cases[3];
+export const supportingCases = cases.slice(4);

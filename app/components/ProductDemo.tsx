@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
+import PriceDemo from "./PriceDemo";
 import { CheckArt, FilterArt, ShopArt, VehicleArt } from "./DemoArt";
 
 type DemoStep = { label: string; caption: string; duration?: number };
@@ -13,7 +14,7 @@ const scenarios: Record<string, { name: string; steps: DemoStep[] }> = {
   "booking-journey": {name:"Booking recovery",steps:[
     {label:"Review",caption:"Vehicle, service, shop, time, and payment setup are ready."},
     {label:"Recover",caption:"Confirmation fails. The customer's valid choices stay in place."},
-    {label:"Retry",caption:"Only confirmation is retried; payment setup is preserved.",duration:1400},
+    {label:"Retry",caption:"Review the saved details. The card is already on file."},
     {label:"Confirmed",caption:"The customer reaches confirmation without starting again."},
   ]},
   "declined-services": {name:"Declined Services",steps:[
@@ -24,7 +25,7 @@ const scenarios: Record<string, { name: string; steps: DemoStep[] }> = {
   "lifecycle-systems": {name:"Customer state",steps:[
     {label:"Signal",caption:"A walk-in request records intent to visit."},
     {label:"Interpret",caption:"The request is classified separately from payment or fulfillment."},
-    {label:"Route",caption:"Visit guidance is appropriate; completion still needs verification."},
+    {label:"Route",caption:"Offer visit guidance. Completion still needs verification."},
   ]},
   "feedback-system": {name:"Customer feedback",steps:[
     {label:"Ask",caption:"A qualified service event starts a contextual feedback request."},
@@ -41,28 +42,72 @@ function DemoChrome({children}:{children:React.ReactNode}) {
   return <div className="demo-window"><div className="demo-browser-bar" aria-hidden="true"><i/><i/><i/><span>CarAdvise · demonstration</span></div><div className="demo-app-bar"><b>caradvise<span>.</span></b><span className="demo-profile" aria-hidden="true">D</span></div>{children}</div>;
 }
 
-function RewardsScene({step,go}:{step:number;go:(step:number)=>void}) {
+function RewardsScene({step, go, canceled, cancel}:{
+  step:number; go:(step:number)=>void; canceled:boolean; cancel:()=>void
+}) {
   return <DemoChrome><div className="demo-screen rewards-screen" data-step={step}>
     {step<2 ? <>
       <div className="demo-screen-heading"><span>CHECKOUT</span><h4>Put your points to work.</h4></div>
       <div className="demo-wallet"><div className="demo-coin-stack" aria-hidden="true"><i/><i/><i/><span>✦</span></div><div><span>{step===1?"Reserved for this order":"Your Rewards"}</span><strong>500 <small>points</small></strong><p>$5 in service credit</p></div><span className={`wallet-state ${step===1?"is-reserved":""}`}>{step===1?"Reserved":"Available"}</span></div>
-      <div className="demo-bill"><div><span>Eligible service amount</span><b>$100.00</b></div><div className={`reward-discount ${step===1?"is-applied":""}`}><span>Rewards applied</span><b>{step===1?"−$5.00":"$0.00"}</b></div><div className="demo-bill-total"><span>After Rewards</span><b>{step===1?"$95.00":"$100.00"}</b></div></div>
+      <div className="demo-bill"><div><span>Service amount</span><b>$100.00</b></div><div className={`reward-discount ${step===1?"is-applied":""}`}><span>Rewards applied</span><b>{step===1?"−$5.00":"$0.00"}</b></div><div className="demo-bill-total"><span>After Rewards</span><b>{step===1?"$95.00":"$100.00"}</b></div></div>
       <button type="button" className="demo-product-button" onClick={()=>go(step===0?1:2)}>{step===0?"Apply 500 points":"Complete sample order"}<span aria-hidden="true">→</span></button>
+      {step===1 && <button type="button" className="demo-reset" onClick={cancel}>Cancel sample order</button>}
       <p className="demo-ui-note">Illustrative amounts. Taxes and fees omitted.</p>
-    </> : <div className="demo-success"><CheckArt/><span className="demo-small-label">SAMPLE ORDER PAID</span><h4>Points put to good use.</h4><p><b>500 points</b> redeemed<br/>$5 applied to eligible service</p><div className="demo-receipt-row"><span>Reserved</span><b>0 points</b></div><div className="demo-receipt-row"><span>Redeemed</span><b>500 points</b></div></div>}
+    </> : canceled ? <div className="demo-success">
+      <CheckArt/><span className="demo-small-label">SAMPLE ORDER CANCELED</span>
+      <h4>Your points are back.</h4><p>500 points returned automatically.</p>
+      <div className="demo-receipt-row"><span>Reserved</span><b>0 points</b></div>
+      <div className="demo-receipt-row"><span>Available again</span><b>500 points</b></div>
+      <button type="button" className="demo-reset" onClick={() => go(0)}>Try paying instead</button>
+    </div> : <div className="demo-success"><CheckArt/><span className="demo-small-label">SAMPLE ORDER PAID</span><h4>Points put to good use.</h4><p><b>500 points</b> redeemed<br/>$5 applied to this service</p><div className="demo-receipt-row"><span>Reserved</span><b>0 points</b></div><div className="demo-receipt-row"><span>Redeemed</span><b>500 points</b></div><button type="button" className="demo-reset" onClick={() => go(0)}>Try canceling instead</button></div>}
   </div></DemoChrome>;
 }
 
-function BookingScene({step,go}:{step:number;go:(step:number)=>void}) {
-  return <DemoChrome><div className="demo-screen booking-screen" data-step={step}>
-    {step===3 ? <div className="demo-success"><CheckArt/><span className="demo-small-label">SAMPLE APPOINTMENT</span><h4>You're confirmed.</h4><VehicleArt/><p>Your saved choices made it through.</p><div className="demo-confirmed-chip">Oil change · Selected shop · <span className="mono">10:00 AM</span></div></div> : <>
-      <div className="demo-screen-heading"><span>REVIEW & CONFIRM</span><h4>Your next service.</h4></div>
-      <div className="demo-vehicle-summary"><VehicleArt/><div><b>Your vehicle</b><span>Oil change</span></div></div>
-      <div className="demo-booking-fields"><div><span>SHOP</span><b>Selected shop</b><i><Icon name="check"/></i></div><div><span>TIME</span><b className="mono">10:00 AM</b><i><Icon name="check"/></i></div><div><span>PAYMENT</span><b>Method saved</b><i><Icon name="check"/></i></div></div>
-      <div className={`demo-booking-notice ${step===1?"has-error":step===2?"is-retrying":""}`} role="status">{step===1?<><span className="notice-symbol">!</span><div><b>We couldn't confirm this time.</b><p>Your choices are saved. Try confirmation again.</p></div></>:step===2?<><span className="demo-spinner"/><div><b>Retrying confirmation…</b><p>Using your saved choices and payment setup.</p></div></>:<><span className="notice-symbol">✓</span><div><b>Ready when you are.</b><p>This is a sample booking, using illustrative details.</p></div></>}</div>
-      <button type="button" className="demo-product-button" onClick={()=>go(step===0?1:3)} disabled={step===2}>{step===0?"Confirm sample appointment":step===1?"Try confirmation again":"Confirming…"}<span aria-hidden="true">→</span></button>
-    </>}
-  </div></DemoChrome>;
+type BookingProps = {
+  step: number;
+  go: (step: number) => void;
+  lostTime: boolean;
+  changeIssue: (lost: boolean) => void;
+};
+
+function BookingScene({step, go, lostTime, changeIssue}: BookingProps) {
+  const expired = lostTime && step === 1;
+  const time = lostTime && step >= 2 ? "11:00 AM" : "10:00 AM";
+  const action = step === 0 ? "Confirm sample appointment"
+    : expired ? "Choose 11:00 AM" : step === 1 ? "Review saved details" : "Retry confirmation";
+  return <>
+    <div className="demo-options" role="group" aria-label="Booking issue">
+      <button type="button" aria-pressed={!lostTime} onClick={() => changeIssue(false)}>Confirmation error</button>
+      <button type="button" aria-pressed={lostTime} onClick={() => changeIssue(true)}>Time taken</button>
+    </div>
+    <DemoChrome>
+      <div className="demo-screen booking-screen" data-step={step}>
+        {step === 3 ? <div className="demo-success">
+          <CheckArt/><span className="demo-small-label">SAMPLE APPOINTMENT</span>
+          <h4>You’re confirmed.</h4><VehicleArt/>
+          <p>{lostTime ? "Only the time changed." : "All your choices carried over."} Your payment method stayed on file.</p>
+          <div className="demo-confirmed-chip">Oil change · Oak Street Auto · <span className="mono">{time}</span></div>
+          <button type="button" className="demo-reset" onClick={() => changeIssue(!lostTime)}>Try the other scenario</button>
+        </div> : <>
+          <div className="demo-screen-heading"><span>REVIEW &amp; CONFIRM</span><h4>Your next service.</h4></div>
+          <div className="demo-vehicle-summary"><VehicleArt/><div><b>Your vehicle</b><span>Oil change</span></div></div>
+          <div className="demo-booking-fields">
+            <div><span>SHOP</span><b>Oak Street Auto</b><i><Icon name="check"/></i></div>
+            <div><span>TIME</span>{expired ? <s className="mono">{time}</s> : <><b className="mono">{time}</b><i><Icon name="check"/></i></>}</div>
+            <div><span>PAYMENT</span><b>Card saved</b><i><Icon name="check"/></i></div>
+          </div>
+          <div className={`demo-booking-notice ${step === 1 ? "has-error" : ""}`} role="status">
+            <span aria-hidden="true" className="notice-symbol">{step === 1 ? "!" : "✓"}</span>
+            {expired ? <div><b>10:00 AM is no longer available.</b><p>11:00 AM is open. Keep your shop, service and card.</p></div>
+              : step === 1 ? <div><b>We couldn’t confirm your appointment.</b><p>Your card and booking details are saved.</p></div>
+              : step === 2 ? <div><b>{lostTime ? "New time selected." : "Ready to retry."}</b><p>Review your appointment and try again.</p></div>
+              : <div><b>Ready to book?</b><p>Try confirming this sample appointment.</p></div>}
+          </div>
+          <button type="button" className="demo-product-button" onClick={() => go(step + 1)}>{action}<span aria-hidden="true">→</span></button>
+        </>}
+      </div>
+    </DemoChrome>
+  </>;
 }
 
 const shops=[{name:"Oak Street Auto",price:"$75",distance:"0.8 mi"},{name:"City Auto Care",price:"$90",distance:"1.2 mi"},{name:"Neighborhood Service",price:"$105",distance:"2.0 mi"}];
@@ -86,7 +131,21 @@ function FeedbackScene({step,go}:{step:number;go:(step:number)=>void}) {
 }
 
 export default function ProductDemo({slug,compact=false}:{slug:string;compact?:boolean}) {
-  const scenario=scenarios[slug]??scenarios["feedback-system"];
+  if (slug === "membership") return <PriceDemo compact={compact} />;
+  return <GuidedDemo key={slug} slug={slug} compact={compact} />;
+}
+
+const timeCaptions = [
+  "The driver has selected 10:00 AM and saved a card.",
+  "The slot was taken. Only the time needs to change.",
+  "The driver picks 11:00 AM. The other details stay in place.",
+  "The new appointment is confirmed using the saved card.",
+];
+
+function GuidedDemo({slug, compact}: {slug:string; compact:boolean}) {
+  const scenario=scenarios[slug];
+  const [lostTime, setLostTime] = useState(false);
+  const [canceled, setCanceled] = useState(false);
   const [step,setStep]=useState(0);
   const [playing,setPlaying]=useState(false);
   const [reducedMotion,setReducedMotion]=useState(false);
@@ -94,7 +153,15 @@ export default function ProductDemo({slug,compact=false}:{slug:string;compact?:b
   const id=useId();
   const last=scenario.steps.length-1;
   const activate=()=>window.dispatchEvent(new CustomEvent("portfolio-demo-active",{detail:id}));
-  const go=(next:number)=>{activate();setPlaying(false);setStep(Math.max(0,Math.min(last,next)));};
+  const go=(next:number)=>{
+    activate();
+    setPlaying(false);
+    setCanceled(false);
+    setStep(Math.max(0,Math.min(last,next)));
+  };
+  const caption = lostTime ? timeCaptions[step] : canceled
+    ? "Cancellation releases the reserved points back to the driver."
+    : scenario.steps[step].caption;
   useEffect(()=>{
     const preference=window.matchMedia("(prefers-reduced-motion: reduce)");
     const updatePreference=()=>{setReducedMotion(preference.matches);if(preference.matches)setPlaying(false);};
@@ -108,18 +175,20 @@ export default function ProductDemo({slug,compact=false}:{slug:string;compact?:b
     return()=>{preference.removeEventListener("change",updatePreference);document.removeEventListener("visibilitychange",pauseWhenHidden);window.removeEventListener("portfolio-demo-active",pauseOther);observer.disconnect();};
   },[id]);
   useEffect(()=>{
-    if(!playing)return;
-    if(step===last){setPlaying(false);return;}
-    const timer=window.setTimeout(()=>setStep(current=>current+1),scenario.steps[step].duration??3000);
+    if (!playing || step === last) return;
+    const timer = window.setTimeout(() => {
+      setStep(step + 1);
+      if (step + 1 === last) setPlaying(false);
+    }, scenario.steps[step].duration ?? 3000);
     return()=>window.clearTimeout(timer);
   },[playing,step,last,scenario]);
-  const play=()=>{activate();if(reducedMotion){go(step===last?0:step+1);return;}if(playing){setPlaying(false);return;}if(step===last)setStep(0);setPlaying(true);};
+  const play=()=>{activate();if(reducedMotion){go(step===last?0:step+1);return;}if(playing){setPlaying(false);return;}if(step===last){setCanceled(false);setStep(0);}setPlaying(true);};
   return <figure ref={root} className={`product-demo demo-${slug}${compact?" demo-compact":""}`} aria-label={`${scenario.name}. Interactive product demonstration.`} data-playing={playing}>
     <figcaption><span>INTERACTIVE RECONSTRUCTION</span><strong>{scenario.name}</strong></figcaption>
     <div className="demo-stage">
-      {slug==="rewards"?<RewardsScene step={step} go={go}/>:slug==="booking-journey"?<BookingScene step={step} go={go}/>:slug==="declined-services"?<RecoveryScene step={step} go={go}/>:slug==="lifecycle-systems"?<LifecycleScene step={step} go={go}/>:<FeedbackScene step={step} go={go}/>}
+      {slug==="rewards"?<RewardsScene step={step} go={go} canceled={canceled} cancel={()=>{go(2);setCanceled(true);}}/>:slug==="booking-journey"?<BookingScene step={step} go={go} lostTime={lostTime} changeIssue={value=>{setLostTime(value);go(0);}}/>:slug==="declined-services"?<RecoveryScene step={step} go={go}/>:slug==="lifecycle-systems"?<LifecycleScene step={step} go={go}/>:<FeedbackScene step={step} go={go}/>}
     </div>
     <div className="demo-toolbar"><button type="button" className="demo-play" onClick={play} aria-label={`${reducedMotion?"Advance":playing?"Pause":step===last?"Replay":"Play"} ${scenario.name} demo`}><Icon name={reducedMotion?"next":playing?"pause":step===last?"reset":"play"}/>{reducedMotion?"Next":playing?"Pause":step===last?"Replay":"Play"}</button><div className="demo-progress" aria-hidden="true">{scenario.steps.map((s,i)=><i key={s.label} className={i<=step?"progress-done":""}/>)}</div><span className="demo-position">{step+1}/{scenario.steps.length}</span><button type="button" className="demo-icon-button" onClick={()=>go(0)} aria-label={`Restart ${scenario.name} demo`} disabled={step===0&&!playing}><Icon name="reset"/></button><button type="button" className="demo-icon-button" onClick={()=>go(step+1)} aria-label={`Next step in ${scenario.name} demo`} disabled={step===last}><Icon name="next"/></button></div>
-    <p className="demo-step-caption" aria-live="polite" aria-atomic="true">{scenario.steps[step].caption}</p>
+    <p className="demo-step-caption" aria-live="polite" aria-atomic="true">{caption}</p>
   </figure>;
 }

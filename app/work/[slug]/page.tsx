@@ -31,8 +31,8 @@ export default async function CasePage({ params }: { params: Promise<{ slug: str
           <h1>{item.shortTitle}</h1>
           <p className="case-deck">{item.title}</p>
           <div className="case-feature">
-            <div className="case-contribution"><p className="eyebrow">My contribution</p><p>{item.contribution}</p><dl><div><dt>Alongside</dt><dd>{item.collaborators}</dd></div><div><dt>Status</dt><dd>{item.period}</dd></div></dl></div>
-            <div className="case-visual"><ProductDemo slug={item.slug}/><p className="visual-caption">Portfolio reconstruction with illustrative data. My contribution and delivery status are described alongside.</p></div>
+            <div className="case-contribution"><p className="eyebrow">My contribution</p><p>{item.contribution}</p><dl><div><dt>Alongside</dt><dd>{item.collaborators}</dd></div><div><dt>{slug === "booking-journey" ? "Platforms" : slug === "membership" ? "Launched" : "Status"}</dt><dd>{item.period}</dd></div></dl></div>
+            <div className="case-visual"><ProductDemo slug={item.slug}/><p className="visual-caption">Portfolio reconstruction with illustrative data.</p></div>
             <aside className="result-summary" aria-labelledby="result-title"><p className="eyebrow" id="result-title">What happened</p><p>{item.result}</p><div className="evidence-boundary"><span className="boundary-label">Evidence note</span><p>{item.evidenceLimit}</p></div></aside>
           </div>
         </header>
@@ -43,8 +43,15 @@ export default async function CasePage({ params }: { params: Promise<{ slug: str
           </nav>
           <article className="case-body">
             <section className="case-section" id="problem"><p className="eyebrow">The problem</p><h2>{item.challengeHeading}</h2>{item.challenge.map(p => <p key={p}>{p}</p>)}</section>
-            <section className="case-section" id="decisions"><p className="eyebrow">The decisions</p><h2>Where I focused the work.</h2><ol className="decision-list">{item.decisions.map((decision, index) => <li key={decision.title}><span className="decision-number mono" aria-hidden="true">0{index + 1}</span><div><h3>{decision.title}</h3><p className="decision-constraint">{decision.constraint}</p><p>{decision.choice}</p></div></li>)}</ol></section>
-            <section className="case-section outcome-section" id="evidence"><p className="eyebrow">The evidence</p><h2>{item.outcome}</h2><p>{item.outcomeDetail}</p><details className="artifact-details"><summary>{item.detailLabel}</summary><div className="artifact-container"><CaseArtifact slug={item.slug}/><p className="artifact-caption">Reconstructed for this portfolio. Customer details and internal records are omitted.</p></div></details></section>
+            <section className="case-section" id="decisions"><p className="eyebrow">The decisions</p><h2>{item.decisionHeading ?? "Where I focused the work."}</h2><ol className="decision-list">{item.decisions.map((decision, index) => <li key={decision.title}><span className="decision-number mono" aria-hidden="true">0{index + 1}</span><div><h3>{decision.title}</h3><p className="decision-constraint">{decision.constraint}</p><p>{decision.choice}</p></div></li>)}</ol></section>
+            <section className="case-section outcome-section" id="evidence"><p className="eyebrow">{slug === "membership" ? "Related research on existing memberships" : "The evidence"}</p>
+              <h2>{item.outcome}</h2>
+              <p>{item.outcomeDetail}</p>
+              {slug === "membership" && <>
+                <p>Many more people signed up after a pop-up than after a checkout banner from March through June. By December, the two groups had nearly the same number of paying members.</p>
+                <p>The prompts reached different audiences. I’d run a controlled comparison and measure active paid members after the same length of time before deciding where to place the offer.</p>
+              </>}
+              <details className="artifact-details"><summary>{item.detailLabel}</summary><div className="artifact-container"><CaseArtifact slug={item.slug}/><p className="artifact-caption">Reconstructed for this portfolio. Customer details and internal records are omitted.</p></div></details></section>
           </article>
         </div>
         <footer className="case-footer wrap"><div><p className="eyebrow">Continue exploring</p><Link className="next-case-link" href={`/work/${nextCase.slug}`}>{nextCase.shortTitle}<span aria-hidden="true">→</span></Link></div><div className="case-footer-links"><Link href="/#work">All selected work</Link><a href="https://www.linkedin.com/in/brandonclocke/" target="_blank" rel="noreferrer">Connect on LinkedIn <span aria-hidden="true">↗</span></a></div></footer>

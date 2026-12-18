@@ -132,3 +132,61 @@
   .demo-icon-button {width:36px}
 }
 @media(prefers-reduced-motion:reduce) {.product-demo * {animation:none!important;transition:none!important}}
+
+/* Alternatives within the reconstructed flows. */
+.demo-options {
+  display:flex; gap:5px; padding:4px; margin:0 0 12px;
+  border:1px solid var(--demo-border); border-radius:8px; background:#ffffff99;
+}
+.demo-options button {
+  flex:1; min-height:42px; padding:6px; cursor:pointer;
+  font:550 .9375rem/1.3 var(--sans); color:var(--demo-accent); border-radius:5px;
+}
+.demo-options button[aria-pressed="true"] {color:white; background:var(--demo-accent)}
+.demo-options button:hover:not([aria-pressed="true"]) {background:var(--demo-bg)}
+.demo-options button:focus-visible {outline-offset:1px}
+.demo-reset {
+  display:block; min-height:42px; margin:6px auto 0; color:var(--demo-accent);
+  font-size:.9375rem; font-weight:600; cursor:pointer; text-decoration:underline; text-underline-offset:4px;
+}
+.demo-reset:disabled {color:#656d6b; text-decoration:none; cursor:default}
+.demo-booking-fields s {color:#97401d; font-size:.875rem}
+.demo-booking-journey .demo-screen {min-height:390px}
+.demo-product-button {background:#b2461c}
+.demo-product-button:hover:not(:disabled) {background:#953515}
+
+/* Price sensitivity is a local calculator, independent of the slideshow. */
+.demo-membership {--demo-accent:#80532c; --demo-bg:#f1eadd; --demo-border:#daceb5}
+.price-model,.estimate-model {padding:clamp(16px,5cqi,26px); line-height:1.5; font-size:1rem}
+.price-model h4 {font-size:1.45rem; letter-spacing:-.03em; line-height:1.2; margin:6px 0 22px; font-weight:600}
+.price-model label,.dues-line,.price-scale {display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:5px 12px}
+.price-model label {font-weight:550}
+.price-model label b {color:var(--demo-accent); font-size:1.25rem}
+.price-model input {display:block; width:100%; min-height:36px; cursor:pointer; accent-color:var(--demo-accent)}
+.price-scale {font-size:.875rem; color:var(--muted)}
+.dues-chart {margin-top:20px; border-top:1px solid var(--line); padding-top:4px}
+.dues-line {margin:12px 0 6px}
+.dues-bar {height:12px; border-radius:3px; background:#f5f3ec}
+.dues-bar i {display:block; height:100%; border-radius:inherit; background:var(--demo-accent)}
+.dues-line:first-child + .dues-bar i {background:#4e655c}
+.dues-chart p,.estimate-rule {margin-top:20px; padding:14px; font-size:1rem; background:var(--demo-bg); border-radius:6px}
+.dues-chart p strong {font-weight:650; color:#66401f}
+.estimate-demo {align-self:center; min-width:0; --demo-bg:#e2ebe3}
+.estimate-model .demo-options {margin:10px 0; background:var(--demo-bg)}
+.estimate-model .demo-options button:hover:not([aria-pressed="true"]) {background:white}
+.referral-note,.estimate-rule {font-size:.9375rem; line-height:1.5; color:var(--muted)}
+.estimate-heading {display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:2px 12px; margin-top:18px; border-top:1px solid var(--line); padding:10px 0}
+.estimate-heading label {display:flex; align-items:center; gap:8px; cursor:pointer; min-height:42px}
+.estimate-heading input {width:18px; height:18px; cursor:pointer; accent-color:var(--accent)}
+.estimate-row {display:grid; grid-template-columns:62px minmax(0,1fr) auto; align-items:center; gap:12px; border-top:1px solid var(--line); padding:13px 0}
+.estimate-row b {font-weight:600}
+.estimate-row span {display:block; font-size:.875rem; color:var(--muted)}
+.estimate-row .chosen-shop {color:var(--accent); font-weight:600}
+.estimate-row .incomplete {color:#943e21}
+.estimate-rule {margin-top:6px; color:var(--ink)}
+@container demo (max-width:340px) {
+  .estimate-row {grid-template-columns:minmax(0,1fr) auto}
+  .estimate-row svg {display:none}
+  .demo-options {flex-wrap:wrap}
+  .demo-options button {flex:1 1 110px}
+}

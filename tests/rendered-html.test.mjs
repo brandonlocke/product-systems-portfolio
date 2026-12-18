@@ -6,8 +6,8 @@ const environment = { ASSETS: { fetch: async () => new Response("Not found", { s
 const context = { waitUntil() {}, passThroughOnException() {} };
 const request = path => worker.fetch(new Request(`https://brandonlocke.co${path}`, { headers: { accept: "text/html" } }), environment, context);
 const assertSocialPreview = html => {
-  assert.match(html, /property="og:image" content="https:\/\/brandonlocke\.co\/social-preview-20261105\.png"/);
-  assert.match(html, /name="twitter:image" content="https:\/\/brandonlocke\.co\/social-preview-20261105\.png"/);
+  assert.match(html, /property="og:image" content="https:\/\/brandonlocke\.co\/social-preview-20261218\.png"/);
+  assert.match(html, /name="twitter:image" content="https:\/\/brandonlocke\.co\/social-preview-20261218\.png"/);
   assert.doesNotMatch(html, /problems that resist the obvious answer/);
 };
 
@@ -16,17 +16,34 @@ test("homepage renders the primary work and keeps supplementary cases discoverab
   assert.equal(response.status, 200);
   const html = await response.text();
   assertSocialPreview(html);
-  for (const slug of ["rewards", "declined-services", "booking-journey", "lifecycle-systems", "feedback-system"]) assert.ok(html.includes(`/work/${slug}`));
+  for (const slug of ["booking-journey", "membership", "rewards", "declined-services", "lifecycle-systems", "feedback-system"]) assert.ok(html.includes(`/work/${slug}`));
   assert.match(html, /<details class="more-work">/);
-  assert.doesNotMatch(html, /name="codex-preview"/);
+  assert.doesNotMatch(html, /name="codex-preview"|Lifecycle Product Manager|I make the complex clear/);
+  assert.match(html, /Consumer Product Manager at CarAdvise/);
+  const projects = [...html.matchAll(/<article class="project project-([^"]+)"/g)].map(match => match[1]);
+  assert.deepEqual(projects, ["booking-journey", "membership", "rewards"]);
+  assert.match(html, /id="booking-demo"/);
+  assert.match(html, /id="approach"/);
+  assert.match(html, /Add a brake check/);
 });
 
-for (const slug of ["rewards", "declined-services", "booking-journey", "lifecycle-systems", "feedback-system"]) {
+for (const slug of ["booking-journey", "membership", "rewards", "declined-services", "lifecycle-systems", "feedback-system"]) {
   test(`${slug} renders contribution, evidence, and a route-specific canonical`, async () => {
     const response = await request(`/work/${slug}`);
     assert.equal(response.status, 200);
     const html = await response.text();
     assertSocialPreview(html);
+    if (slug === "membership") {
+      assert.match(html, /confirmed reservations per delivered invitation/);
+      assert.match(html, /More people joined after the pop-up/);
+      assert.match(html, /ILLUSTRATIVE CALCULATOR/);
+      assert.match(html, /125/);
+    }
+    if (slug === "booking-journey") {
+      assert.match(html, /Time taken/);
+      assert.match(html, /Confirmation error/);
+      assert.match(html, /Card saved/);
+    }
     assert.match(html, /My contribution/);
     assert.match(html, /Evidence note/);
     const initialContent = html.match(/<header[^>]*id="overview"[^>]*>([\s\S]*?)<\/header>/)?.[1];

@@ -1,11 +1,11 @@
 import Link from "next/link";
-import { featuredCases, supportingCases, type CaseStudy } from "../work/cases";
+import { featuredCases, additionalCase, supportingCases, type CaseStudy } from "../work/cases";
 import PageOutline, { type OutlineItem } from "./PageOutline";
 
 const homeOutline: readonly OutlineItem[] = [
   { id: "overview", label: "Introduction" },
   { id: "work", label: "Work overview" },
-  { id: "approach", label: "Approach" },
+  { id: "approach", label: "Partner prototype" },
   { id: "contact", label: "Contact" },
 ];
 
@@ -42,22 +42,22 @@ export default function PortfolioNavigation({ home = false, activeCase }: { home
         <Link className="wordmark" href="/" aria-label="Brandon Locke, home">Brandon Locke<span>.</span></Link>
         <div className="nav-links">
           <a href={home ? "#work" : "/#work"}>{activeCase ? "All work" : "Work"}</a>
-          {home && <a href="#approach">Approach</a>}
+          {home && <a href="#approach">Prototype</a>}
           <a href={home ? "#contact" : "/#contact"}>Contact <span aria-hidden="true">↗</span></a>
         </div>
       </nav>
       <aside className="site-sidebar" aria-label="Portfolio sidebar">
         <div className="sidebar-brand">
           <Link className="wordmark" href="/" aria-label="Brandon Locke, home">Brandon Locke<span>.</span></Link>
-          <p>Growth &amp; lifecycle<br />product management</p>
+          <p>Consumer products<br />Growth &amp; retention</p>
         </div>
         <nav className="sidebar-navigation" aria-label="Portfolio navigation">
           <div>
             <h2 className="sidebar-label mono">Case studies</h2>
-            <CaseLinks items={featuredCases} start={1} activeCase={activeCase} />
+            <CaseLinks items={[...featuredCases, additionalCase]} start={1} activeCase={activeCase} />
             <details className="sidebar-more" open={supportingCaseActive || undefined}>
               <summary>More work</summary>
-              <CaseLinks items={supportingCases} start={featuredCases.length + 1} activeCase={activeCase} />
+              <CaseLinks items={supportingCases} start={featuredCases.length + 2} activeCase={activeCase} />
             </details>
           </div>
           {outline && (
